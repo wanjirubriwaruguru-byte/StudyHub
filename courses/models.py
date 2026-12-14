@@ -38,3 +38,29 @@ class Assignment(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.course.code})"
+
+
+class ClassSession(models.Model):
+    DAY_CHOICES = [
+        (0, "Monday"),
+        (1, "Tuesday"),
+        (2, "Wednesday"),
+        (3, "Thursday"),
+        (4, "Friday"),
+        (5, "Saturday"),
+        (6, "Sunday"),
+    ]
+
+    course = models.ForeignKey(
+        Course, on_delete=models.CASCADE, related_name="sessions"
+    )
+    day = models.IntegerField(choices=DAY_CHOICES)
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    room = models.CharField(max_length=50, blank=True)
+
+    class Meta:
+        ordering = ["day", "start_time"]
+
+    def __str__(self):
+        return f"{self.course.code} {self.get_day_display()} {self.start_time}"

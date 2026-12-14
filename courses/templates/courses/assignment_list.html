@@ -1,0 +1,35 @@
+{% extends "courses/base.html" %}
+{% block title %}My assignments - StudyHub{% endblock %}
+{% block content %}
+    <h2>My assignments</h2>
+    <a class="btn" href="{% url 'assignment_add' %}">+ Add assignment</a>
+
+    {% if assignments %}
+        <table>
+            <tr>
+                <th>Title</th><th>Course</th><th>Deadline</th>
+                <th>Status</th><th>Actions</th>
+            </tr>
+            {% for a in assignments %}
+                <tr>
+                    <td>{{ a.title }}</td>
+                    <td>{{ a.course.code }}</td>
+                    <td>{{ a.deadline|date:"D, j M Y, H:i" }}</td>
+                    <td>{{ a.get_status_display }}</td>
+                    <td>
+                        <form method="post" action="{% url 'assignment_toggle' a.pk %}" style="display:inline">
+                            {% csrf_token %}
+                            <button class="btn" type="submit">
+                                {% if a.status == "pending" %}Mark completed{% else %}Mark pending{% endif %}
+                            </button>
+                        </form>
+                        <a class="btn btn-grey" href="{% url 'assignment_edit' a.pk %}">Edit</a>
+                        <a class="btn btn-danger" href="{% url 'assignment_delete' a.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="empty">You haven't added any assignments yet.</p>
+    {% endif %}
+{% endblock %}

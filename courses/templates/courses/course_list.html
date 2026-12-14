@@ -1,0 +1,24 @@
+{% extends "courses/base.html" %}
+{% block title %}My courses - StudyHub{% endblock %}
+{% block content %}
+    <h2>My courses</h2>
+    <a class="btn" href="{% url 'course_add' %}">+ Add course</a>
+
+    {% if courses %}
+        <table>
+            <tr><th>Code</th><th>Course name</th><th>Actions</th></tr>
+            {% for course in courses %}
+                <tr>
+                    <td>{{ course.code }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>
+                        <a class="btn btn-grey" href="{% url 'course_edit' course.pk %}">Edit</a>
+                        <a class="btn btn-danger" href="{% url 'course_delete' course.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="empty">You haven't added any courses yet.</p>
+    {% endif %}
+{% endblock %}

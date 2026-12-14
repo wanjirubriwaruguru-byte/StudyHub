@@ -1,7 +1,7 @@
 from django import forms
 from django.utils import timezone
 
-from .models import Assignment, Course
+from .models import Assignment, ClassSession, Course
 
 
 class CourseForm(forms.ModelForm):
@@ -34,3 +34,28 @@ class AssignmentForm(forms.ModelForm):
         if not self.instance.pk and deadline < timezone.now():
             raise forms.ValidationError("The deadline cannot be in the past.")
         return deadline
+
+
+class ClassSessionForm(forms.ModelForm):
+    class Meta:
+        model = ClassSession
+        fields = ["course", "day", "start_time", "end_time", "room"]
+        widgets = {
+            "start_time": forms.TimeInput(
+                attrs={"type": "time"}, format="%H:%M"
+            ),
+            "end_time": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is not None:
+            self.fields["course"].queryset = Course.objects.filter(user=user)
+
+    def clean(self):
+        cleaned = super().clean()
+        start = cleaned.get("start_time")
+        end = cleaned.get("end_time")
+        if start and end and end <= start:
+            raise forms.ValidationError("End time must be after start time.")
+        return cleaned

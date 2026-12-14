@@ -1,0 +1,26 @@
+{% extends "courses/base.html" %}
+{% block title %}My timetable - StudyHub{% endblock %}
+{% block content %}
+    <h2>My weekly timetable</h2>
+    <a class="btn" href="{% url 'session_add' %}">+ Add class</a>
+
+    {% for day, sessions in grouped %}
+        {% if sessions %}
+            <h3>{{ day }}</h3>
+            <table>
+                <tr><th>Time</th><th>Course</th><th>Room</th><th>Actions</th></tr>
+                {% for s in sessions %}
+                    <tr>
+                        <td>{{ s.start_time|time:"H:i" }} - {{ s.end_time|time:"H:i" }}</td>
+                        <td>{{ s.course.code }} - {{ s.course.name }}</td>
+                        <td>{{ s.room }}</td>
+                        <td>
+                            <a class="btn btn-grey" href="{% url 'session_edit' s.pk %}">Edit</a>
+                            <a class="btn btn-danger" href="{% url 'session_delete' s.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endfor %}
+{% endblock %}

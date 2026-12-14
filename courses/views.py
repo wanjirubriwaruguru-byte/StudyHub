@@ -2,8 +2,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import AssignmentForm, CourseForm
-from .models import Assignment, Course
+from .forms import AssignmentForm, ClassSessionForm, CourseForm
+from .models import Assignment, ClassSession, Course
 
 
 @login_required
@@ -125,3 +125,62 @@ def assignment_delete(request, pk):
         "courses/assignment_confirm_delete.html",
         {"assignment": assignment},
     )
+
+
+DAY_NAMES = [
+    "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday",
+]
+
+
+@login_required
+def timetable(request):
+    sessions = ClassSession.objects.filter(
+        course__user=request.user
+    ).select_related("course")
+    grouped = [
+        (name, [s for s in sessions if s.day == i])
+        for i, name in enumerate(DAY_NAMES)
+    ]
+    return render(request, "courses/timetable.html", {"grouped": grouped})
+
+
+@login_required
+def session_add(request):
+    if request.method == "POST":
+        form = ClassSessionForm(request.POST, user=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Class added to your timetable.")
+            return redirect("timetable")
+    else:
+        form = ClassSessionForm(user=request.user)
+    return render(
+        request, "courses/session_form.html", {"form": form, "title": "Add class"}
+    )
+
+
+@login_required
+def session_edit(request, pk):
+    session = get_object_or_404(ClassSession, pk=pk, course__user=request.user)
+    if request.method == "POST":
+        form = ClassSessionForm(request.POST, instance=session, user=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Class updated.")
+            return redirect("timetable")
+    else:
+        form = ClassSessionForm(instance=session, user=request.user)
+    return render(
+        request, "courses/session_form.html", {"form": form, "title": "Edit class"}
+    )
+
+
+@login_required
+def session_delete(request, pk):
+    session = get_object_or_404(ClassSession, pk=pk, course__user=request.user)
+    if request.method == "POST":
+        session.delete()
+        messages.success(request, "Class removed.")
+        return redirect("timetable")
+    return render(request, "courses/session_confirm_delete.html", {"session": session})

@@ -1,0 +1,11 @@
+{% extends "courses/base.html" %}
+{% block title %}Remove class - StudyHub{% endblock %}
+{% block content %}
+    <h2>Remove class</h2>
+    <p>Remove <strong>{{ session.course.code }}</strong> on {{ session.get_day_display }} from your timetable?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, remove</button>
+        <a class="btn btn-grey" href="{% url 'timetable' %}">Cancel</a>
+    </form>
+{% endblock %}

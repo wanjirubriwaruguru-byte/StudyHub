@@ -24,4 +24,12 @@ urlpatterns = [
         views.assignment_delete,
         name="assignment_delete",
     ),
+    path("timetable/", views.timetable, name="timetable"),
+    path("timetable/add/", views.session_add, name="session_add"),
+    path("timetable/<int:pk>/edit/", views.session_edit, name="session_edit"),
+    path(
+        "timetable/<int:pk>/delete/",
+        views.session_delete,
+        name="session_delete",
+    ),
 ]

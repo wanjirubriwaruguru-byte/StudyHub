@@ -1,0 +1,11 @@
+{% extends "courses/base.html" %}
+{% block title %}Delete assignment - StudyHub{% endblock %}
+{% block content %}
+    <h2>Delete assignment</h2>
+    <p>Are you sure you want to delete <strong>{{ assignment.title }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, delete</button>
+        <a class="btn btn-grey" href="{% url 'assignment_list' %}">Cancel</a>
+    </form>
+{% endblock %}

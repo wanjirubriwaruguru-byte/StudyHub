@@ -17,6 +17,7 @@
     <div class="card">
         <h2>Welcome to StudyHub, {{ user.first_name }}!</h2>
         <p>You are logged in as {{ user.email }}.</p>
+        <p><a href="{% url 'course_list' %}">My courses</a></p>
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit">Log out</button>

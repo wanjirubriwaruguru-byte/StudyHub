@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}StudyHub{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+        nav { background: #1e3a8a; padding: 12px 24px; }
+        nav a { color: white; margin-right: 16px; text-decoration: none; }
+        .card { max-width: 700px; margin: 40px auto; background: white;
+                padding: 30px; border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
+        input { width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }
+        .btn { display: inline-block; padding: 8px 14px; background: #2563eb;
+               color: white; border: none; border-radius: 4px;
+               text-decoration: none; cursor: pointer; font-size: 14px; }
+        .btn-danger { background: #b91c1c; }
+        .btn-grey { background: #6b7280; }
+        .success { color: #15803d; }
+        .errorlist { color: #b91c1c; padding-left: 18px; }
+        .empty { color: #6b7280; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'course_list' %}">Courses</a>
+        <a href="{% url 'assignment_list' %}">Assignments</a>
+    </nav>
+    <div class="card">
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
